@@ -1,7 +1,7 @@
-# Williams Collection Backend
+# Python Learning Server
 
 ## Описание
-Backend API сервер для Williams Collection - новая независимая версия.
+Backend API сервер для Python Learning Platform - образовательная платформа для изучения Python.
 
 ## Настройка
 
@@ -12,9 +12,10 @@ npm install
 
 2. Настройте переменные окружения в файле `.env`:
 ```env
-DATABASE_URL="postgresql://postgres:password@localhost:5432/williams_collection_new_db"
-JWT_SECRET="your_jwt_secret_here"
-PORT=3002
+DATABASE_URL="postgresql://postgres:password@localhost:5432/python_learning_db"
+JWT_SECRET="python_learning_jwt_secret_key_2024_unique_secure_random_string_abc123456"
+PORT=3003
+ALLOWED_ORIGINS="http://localhost:3000,http://localhost:3001,http://localhost:3003,https://python-learning.com"
 ```
 
 3. Запустите миграции базы данных:
@@ -28,21 +29,28 @@ npm run start:dev
 ```
 
 ## Порты и URLs
-- Сервер работает на порту: **3002**
-- API доступно по адресу: `http://localhost:3002`
-- База данных: `williams_collection_new_db`
+- Сервер работает на порту: **3003**
+- API доступно по адресу: `http://localhost:3003`
+- База данных: `python_learning_db`
 
-## Отличия от оригинальной версии
-- Новый порт (3002 вместо 3001)
-- Новая база данных (`williams_collection_new_db`)
-- Новые JWT секреты
-- Обновленные CORS настройки
-- Новые домены в ALLOWED_ORIGINS
+## Особенности проекта
+- Уникальный порт (3003)
+- Собственная база данных (`python_learning_db`)
+- Уникальные JWT секреты
+- Настройки CORS для python-learning доменов
+- Полная изоляция от других проектов
 
 ## API Endpoints
-- `POST /auth/login` - Авторизация
-- `POST /auth/signup` - Регистрация
-- `GET /users/profile` - Профиль пользователя
-- `PUT /users/profile` - Обновление профиля
+- `POST /auth/login` - Авторизация пользователей
+- `POST /auth/signup` - Регистрация новых пользователей
+- `GET /users/profile` - Получение профиля пользователя
+- `PUT /users/profile` - Обновление профиля пользователя
 
-Сервер полностью независим от оригинальной версии и может работать параллельно.
+## Технологии
+- **NestJS** - Node.js фреймворк
+- **Prisma** - ORM для работы с базой данных
+- **PostgreSQL** - Система управления базами данных
+- **JWT** - Аутентификация и авторизация
+- **bcrypt** - Хеширование паролей
+
+Этот сервер полностью независим и изолирован от других проектов.

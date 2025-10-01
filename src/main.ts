@@ -8,15 +8,14 @@ async function bootstrap() {
   const allowedOrigins = process.env.ALLOWED_ORIGINS 
     ? process.env.ALLOWED_ORIGINS.split(',')
     : [
-        'willcol-ai.com',
-        'https://willcol-ai.com',
-        'https://www.willcol-ai.com',
-        'https://willcol.com',
-        'https://www.willcol.com',       
-        'https://williamsshop-server1.onrender.com',
-        'https://williams-shop-client1.vercel.app',
         'http://localhost:3000',
-        'http://localhost:3002'
+        'http://localhost:3001',
+        'http://localhost:3003',
+        'https://python-learning.com',
+        'https://www.python-learning.com',
+        'https://api.python-learning.com',
+        'https://python-learning-client.vercel.app',
+        'https://python-learning-server.onrender.com'
       ]; // fallback для разработки
 
   // Настройка CORS
@@ -33,10 +32,11 @@ async function bootstrap() {
     credentials: true,
   });
   
-  const port = process.env.PORT || 3002;
+  const port = process.env.PORT || 3003;
   await app.listen(port);
   
-  console.log(`🚀 Backend запущен на порту ${port}`);
+  console.log(`🚀 Python Learning Backend запущен на порту ${port}`);
   console.log(`🌐 CORS разрешен для: ${allowedOrigins.join(', ')}`);
+  console.log(`📊 База данных: python_learning_db`);
 }
 bootstrap();
